@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root{
+  --violet:#7D34F5;
+  --indigo:#5C5FBE;
+  --blue:#4f8cff;
+
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.72);
+
+  --glass: rgba(255,255,255,.14);
+  --stroke: rgba(255,255,255,.22);
+  --shadow: 0 24px 70px rgba(0,0,0,.35);
+  --radius: 20px;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* Fondo morado degradado */
+  background: linear-gradient(180deg, #2b0b49 0%, #3d0f68 50%, #5a1b8a 100%);
+
+  /*  Centrado responsive */
+  min-height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding: 24px;
+}
+
+/* Contenedor glass responsive */
+.contenedor{
+  width: min(520px, 92vw);
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: var(--radius);
+
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* línea superior estilo Equaly */
+.contenedor::before{
+  content:"";
+  position:absolute;
+  left: 22px;
+  right: 22px;
+  top: 16px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--violet), var(--indigo), var(--blue));
+}
+
+/* Título */
+h2{
+  margin: 22px 0 10px;
+  color: var(--text);
+  font-weight: 800;
+  font-size: clamp(18px, 2.6vw, 24px);
+  text-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+
+/* Inputs: mismo ancho que botón */
+input[type="text"],
+input[type="password"],
+input[type="email"]{
+  width: min(420px, 100%);
+  height: 44px;
+  padding: 10px 12px;
+  margin: 12px auto 0;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(255,255,255,.88);
+  outline: none;
+
+  font-size: 14px;
+  transition: box-shadow .2s, border-color .2s;
+}
+
+input:focus{
+  background: rgba(255,255,255,.96);
+  border-color: rgba(125,52,245,.55);
+  box-shadow: 0 0 0 4px rgba(125,52,245,.18);
+}
+
+/* Botón: gradient morado->azul */
+button{
+  width: min(420px, 100%);
+  height: 46px;
+  margin: 16px auto 0;
+
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+
+  color: wh
+}
+/* ✅ Por defecto: apila los elementos del formulario */
+form{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Si tienes un contenedor específico de botones, mejor */
+.btn-row, .actions, .buttons{
+  display:flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Inputs y botones al mismo ancho */
+form input, form button{
+  width: min(420px, 100%);
+}
+
+/*  MOBILE: TODO uno debajo de otro */
+@media (max-width: 600px){
+  /* cualquier fila de botones pasa a columna */
+  .btn-row, .actions, .buttons{
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  /* los botones ocuparán el mismo ancho */
+  .btn-row button, .actions button, .buttons button{
+    width: min(420px, 100%);
+  }
+}

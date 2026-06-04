@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+*{ box-sizing:border-box; }
+html, body{ height:100%; }
+
+body{
+  margin:0;
+  font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* ✅ fondo blanco */
+  background:#ffffff;
+
+  /* ✅ centrado */
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+}
+
+/* ✅ Recuadro violeta */
+.contenedor{
+  width: min(760px, 92vw);
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: 20px;
+
+  background: #4b1577; /* violeta sólido */
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 22px 60px rgba(0,0,0,.18);
+
+  text-align:center;
+  position: relative;
+  overflow:hidden;
+}
+
+/* línea superior estilo Equaly */
+.contenedor::before{
+  content:"";
+  position:absolute;
+  left: 22px;
+  right: 22px;
+  top: 16px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8235fb 0%, #4f52fb 100%);
+  opacity:.95;
+}
+
+/* Icono (tu emoji ✅) */
+.icon{
+  width: 70px;
+  height: 70px;
+  margin: 26px auto 12px;
+  border-radius: 18px;
+
+  display:grid;
+  place-items:center;
+
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.95);
+
+  font-size: 38px;
+  line-height: 1;
+}
+
+/* Título */
+.contenedor h2{
+  margin: 10px 0 10px;
+  font-size: clamp(18px, 2.8vw, 28px);
+  font-weight: 800;
+  color: rgba(255,255,255,.94);
+}
+
+/* Texto */
+.contenedor p{
+  margin: 0 auto 18px;
+  max-width: 60ch;
+  color: rgba(255,255,255,.78);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* ✅ Botón con tu gradiente */
+.btn{
+  display:inline-block;
+  padding: 12px 18px;
+  min-width: 210px;
+
+  border:0;
+  border-radius: 14px;
+  text-decoration:none;
+
+  font-weight: 800;
+  color:#fff;
+  background: linear-gradient(90deg, #8235fb 0%, #4f52fb 100%);
+  box-shadow: 0 16px 35px rgba(79,82,251,.25);
+
+  transition: filter .2s
+}

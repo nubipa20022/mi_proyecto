@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificación de correo</title>
+     <link rel="stylesheet" href="../static/css/verificar.css">
+  
+</head>
+<body>
+    <div class="contenedor">
+        <img src="../static/images/finanzaspersonalesinversión.png" alt="Criptomonedas educacion financiera logo">
+        <h2>Verificación de correo</h2>
+        <p class="info">Se envió un código de verificación al correo: <strong>{{ correo }}</strong></p>
+        <form method="POST">
+            <input type="text" name="codigo" placeholder="Ingresa tu código" required>
+            <br>
+            <button type="submit">Verificar</button>
+        </form>
+    </div>
+     <div class="contenedor:nth-of-type(2)">
+     <img src="../static/images/finanzaspersonalesinversión.png" alt="Criptomonedas logo">
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+    {% if ok %}
+    <div class="ok">{{ ok }}</div>
+    {% endif %}
+
+    <form method="POST">
+    <input type="text" name="codigo" placeholder="Ingresa tu código" required>
+    <button type="submit">Verificar</button>
+    </form>
+
+    <form method="POST" action="{{ url_for('reenviar', correo=correo) }}" style="margin-top:10px;">
+    <button type="submit">Reenviar código</button>
+    </form>
+    </div>
+    
+</body>
+</html>

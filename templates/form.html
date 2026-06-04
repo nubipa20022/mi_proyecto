@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro</title>
+</head>
+<body>
+    <h2>Formulario de Registro</h2>
+    <form action="/registrar" method="post">
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre" value="{{ nombre or '' }}" placeholder="Ej: Juan">
+        <span style="color:red">{{ errores.get('nombre') }}</span><br>
+
+        <label>Apellido:</label><br>
+        <input type="text" name="apellido" value="{{ apellido or '' }}" placeholder="Ej: Pérez">
+        <span style="color:red">{{ errores.get('apellido') }}</span><br>
+
+        <label>Correo:</label><br>
+        <input type="email" name="correo" value="{{ correo or '' }}" placeholder="Ej: juan.perez@email.com">
+        <span style="color:red">{{ errores.get('correo') }}</span><br>
+
+        <label>Teléfono:</label><br>
+        <input type="text" name="telefono" value="{{ telefono or '' }}" placeholder="Ej: 3001234567">
+        <span style="color:red">{{ errores.get('telefono') }}</span><br>
+
+        <label>
+            <input type="checkbox" name="acepto_registro" value="1" {% if acepto %}checked{% endif %}>
+            Acepto el registro
+        </label><br><br>
+
+        <input type="submit" value="Enviar">
+    </form>
+
+    <!-- Aquí insertamos el widget del exchange -->
+    <h2>Intercambio de Criptomonedas</h2>
+    <iframe 
+       src='https://changenow.io/embeds/exchange-widget/v2/widget.html?FAQ=false&amount=0.01&amountFiat&backgroundColor=FFFFFF&darkMode=false&from=btc&horizontal=false&isFiat=false&lang=es-ES&link_id=44ec994496adf1&locales=false&logo=false&primaryColor=571888&to=eth&toTheMoon=false' style="height: 356px; width: 100%; border: none">
+    </iframe>   
+    <script defer type='text/javascript' src='https://changenow.io/embeds/exchange-widget/v2/stepper-connector.js'></script>
+
+</body>
+</html>
